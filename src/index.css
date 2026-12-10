@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #08030c;
+    color: #fdf2f8;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  code, pre, textarea.code-editor, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom Fuchsia Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 6, 23, 0.7);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #d946ef, #ec4899);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #e879f9, #f472b6);
+}
+
+/* Ambient Fuchsia Aurora & Perspective Grid */
+.bg-aurora {
+  background:
+    radial-gradient(ellipse 75% 55% at 15% -10%, rgba(217, 70, 239, 0.28), transparent 65%),
+    radial-gradient(ellipse 65% 50% at 88% 8%, rgba(236, 72, 153, 0.22), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 50% 100%, rgba(162, 28, 175, 0.2), transparent 70%),
+    #08030c;
+}
+
+.bg-cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(232, 121, 249, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232, 121, 249, 0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Glassmorphic Velvet Cards */
+.glass-panel {
+  background: linear-gradient(155deg, rgba(29, 11, 42, 0.82) 0%, rgba(15, 6, 24, 0.9) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(232, 121, 249, 0.16);
+  box-shadow:
+    0 20px 50px -20px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 0 rgba(245, 208, 254, 0.12);
+}
+
+.glass-panel-hover {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.glass-panel-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(232, 121, 249, 0.45);
+  box-shadow:
+    0 24px 55px -18px rgba(217, 70, 239, 0.28),
+    inset 0 1px 0 0 rgba(245, 208, 254, 0.22);
+}
+
+/* Fuchsia Glow Button */
+.btn-fuchsia {
+  background: linear-gradient(135deg, #d946ef 0%, #ec4899 55%, #f43f5e 100%);
+  box-shadow: 0 0 28px -4px rgba(236, 72, 153, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-fuchsia:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+  box-shadow: 0 0 38px -2px rgba(236, 72, 153, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.btn-fuchsia:active {
+  transform: translateY(0px);
+}
+
+/* Text Gradients */
+.text-gradient-fuchsia {
+  background: linear-gradient(110deg, #fdf4ff 0%, #f0abfc 35%, #ec4899 70%, #fb7185 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subtle Pulse & Float Animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+.animate-float {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.06); }
+}
+.animate-pulse-glow {
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+
+@keyframes shimmerSlide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+.shimmer-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: shimmerSlide 2.6s infinite;
+}
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 0.4in;
+  }
+  body * {
+    visibility: hidden;
+  }
+  #printable-certificate,
+  #printable-certificate * {
+    visibility: visible;
+  }
+  #printable-certificate {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 100%;
+    max-width: 100%;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
